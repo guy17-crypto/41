@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>דשבורד פרויקט תשתיות</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2236;
+    --border: #1e2d47;
+    --accent: #f59e0b;
+    --accent2: #3b82f6;
+    --accent3: #10b981;
+    --danger: #ef4444;
+    --warning: #f97316;
+    --text: #e2e8f0;
+    --text-muted: #64748b;
+    --text-dim: #94a3b8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Heebo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    direction: rtl;
+  }
+
+  /* === HEADER === */
+  .header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .header-icon {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, var(--accent), #d97706);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+  }
+
+  .header h1 {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  .header-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 400;
+    margin-top: 2px;
+  }
+
+  .header-meta {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .status-pill {
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: var(--accent3);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--accent3);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .date-badge {
+    font-size: 13px;
+    color: var(--text-dim);
+    font-weight: 500;
+  }
+
+  /* === LAYOUT === */
+  .container {
+    padding: 28px 32px;
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+
+  /* === SUMMARY CARDS === */
+  .summary-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .summary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+    cursor: default;
+  }
+
+  .summary-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(245, 158, 11, 0.3);
+  }
+
+  .summary-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    opacity: 0.06;
+  }
+
+  .card-concrete::before { background: #60a5fa; left: -20px; top: -20px; right: auto; }
+  .card-equipment::before { background: #f59e0b; left: -20px; top: -20px; right: auto; }
+  .card-formwork::before { background: #a78bfa; left: -20px; top: -20px; right: auto; }
+  .card-traffic::before { background: #34d399; left: -20px; top: -20px; right: auto; }
+
+  .card-icon-wrap {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 14px;
+  }
+
+  .card-concrete .card-icon-wrap { background: rgba(96, 165, 250, 0.12); }
+  .card-equipment .card-icon-wrap { background: rgba(245, 158, 11, 0.12); }
+  .card-formwork .card-icon-wrap { background: rgba(167, 139, 250, 0.12); }
+  .card-traffic .card-icon-wrap { background: rgba(52, 211, 153, 0.12); }
+
+  .card-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+
+  .card-value {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 4px;
+  }
+
+  .card-concrete .card-value { color: #60a5fa; }
+  .card-equipment .card-value { color: var(--accent); }
+  .card-formwork .card-value { color: #a78bfa; }
+  .card-traffic .card-value { color: #34d399; }
+
+  .card-delta {
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .delta-ok { color: var(--accent3); }
+  .delta-warn { color: var(--warning); }
+  .delta-bad { color: var(--danger); }
+
+  /* === SECTION PANELS === */
+  .panels-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+
+  .panel-full {
+    grid-column: 1 / -1;
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface2);
+  }
+
+  .panel-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .panel-icon {
+    font-size: 18px;
+  }
+
+  .panel-badge {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+  }
+
+  .badge-blue { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.2); }
+  .badge-amber { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.2); }
+  .badge-purple { background: rgba(167, 139, 250, 0.15); color: #c4b5fd; border: 1px solid rgba(167, 139, 250, 0.2); }
+  .badge-green { background: rgba(52, 211, 153, 0.15); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.2); }
+  .badge-red { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.2); }
+
+  .panel-body {
+    padding: 20px 22px;
+  }
+
+  /* === CONCRETE RATIO TABLE === */
+  .ratio-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .ratio-table th {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 0 12px 12px 12px;
+    text-align: right;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ratio-table td {
+    padding: 13px 12px;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(30, 45, 71, 0.5);
+    vertical-align: middle;
+  }
+
+  .ratio-table tr:last-child td { border-bottom: none; }
+
+  .ratio-table tr:hover td {
+    background: rgba(255,255,255,0.02);
+  }
+
+  .element-name {
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .element-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .ratio-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ratio-bar-track {
+    flex: 1;
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .ratio-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 1s ease;
+  }
+
+  .fill-ok { background: linear-gradient(90deg, #10b981, #34d399); }
+  .fill-warn { background: linear-gradient(90deg, #f97316, #fbbf24); }
+  .fill-bad { background: linear-gradient(90deg, #ef4444, #f87171); }
+
+  .ratio-val {
+    font-weight: 700;
+    font-size: 13px;
+    min-width: 42px;
+    text-align: left;
+  }
+
+  .diff-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+
+  .diff-pos { background: rgba(16,185,129,0.12); color: #34d399; }
+  .diff-neg { background: rgba(239,68,68,0.12); color: #f87171; }
+  .diff-neutral { background: rgba(100,116,139,0.12); color: #94a3b8; }
+
+  /* === EQUIPMENT GRID === */
+  .equipment-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .equip-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    transition: border-color 0.2s;
+  }
+
+  .equip-card:hover { border-color: rgba(245, 158, 11, 0.3); }
+
+  .equip-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .equip-name {
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .equip-status {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 8px;
+  }
+
+  .status-active { background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.25); }
+  .status-partial { background: rgba(249,115,22,0.15); color: #fb923c; border: 1px solid rgba(249,115,22,0.25); }
+  .status-idle { background: rgba(100,116,139,0.15); color: #94a3b8; border: 1px solid rgba(100,116,139,0.25); }
+
+  .equip-counts {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 10px;
+  }
+
+  .equip-count-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .ec-label { font-size: 10px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
+  .ec-plan { font-size: 18px; font-weight: 800; color: var(--accent); }
+  .ec-actual { font-size: 18px; font-weight: 800; color: var(--text); }
+  .ec-diff { font-size: 11px; font-weight: 700; }
+
+  .equip-progress {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .equip-progress-fill {
+    height: 100%;
+    border-radius: 2px;
+  }
+
+  /* === FORMWORK TABLE === */
+  .formwork-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .formwork-table th {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 0 10px 10px;
+    text-align: right;
+    border-bottom: 1px solid var(--border);
+    letter-spacing: 0.3px;
+  }
+
+  .formwork-table td {
+    padding: 12px 10px;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(30,45,71,0.5);
+    vertical-align: middle;
+  }
+
+  .formwork-table tr:last-child td { border-bottom: none; }
+  .formwork-table tr:hover td { background: rgba(255,255,255,0.015); }
+
+  .fw-type {
+    font-weight: 700;
+  }
+
+  .cost-plan { color: var(--text-dim); }
+  .cost-actual { font-weight: 700; }
+  .cost-over { color: var(--danger); }
+  .cost-under { color: var(--accent3); }
+  .cost-ok { color: var(--text); }
+
+  /* === TRAFFIC TIMELINE === */
+  .traffic-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .traffic-item {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: grid;
+    grid-template-columns: 200px 1fr 120px 100px 80px;
+    align-items: center;
+    gap: 16px;
+    transition: border-color 0.2s;
+  }
+
+  .traffic-item:hover { border-color: rgba(52, 211, 153, 0.25); }
+
+  .traffic-location {
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .traffic-road {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .timeline-wrap {
+    position: relative;
+    height: 28px;
+  }
+
+  .timeline-track {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 0; right: 0;
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+  }
+
+  .timeline-plan {
+    position: absolute;
+    top: 2px;
+    height: 12px;
+    background: rgba(59,130,246,0.4);
+    border-radius: 3px;
+  }
+
+  .timeline-actual {
+    position: absolute;
+    bottom: 2px;
+    height: 12px;
+    border-radius: 3px;
+  }
+
+  .tl-ok { background: rgba(16,185,129,0.5); }
+  .tl-late { background: rgba(239,68,68,0.5); }
+  .tl-early { background: rgba(245,158,11,0.5); }
+
+  .traffic-type-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 10px;
+    text-align: center;
+  }
+
+  .type-full { background: rgba(239,68,68,0.1); color: #f87171; border: 1px solid rgba(239,68,68,0.2); }
+  .type-partial { background: rgba(249,115,22,0.1); color: #fb923c; border: 1px solid rgba(249,115,22,0.2); }
+  .type-night { background: rgba(167,139,250,0.1); color: #c4b5fd; border: 1px solid rgba(167,139,250,0.2); }
+
+  .traffic-days {
+    text-align: center;
+  }
+
+  .days-plan { font-size: 11px; color: var(--text-muted); }
+  .days-actual { font-size: 16px; font-weight: 800; }
+  .days-ok { color: var(--accent3); }
+  .days-bad { color: var(--danger); }
+
+  .traffic-status {
+    display: flex;
+    justify-content: center;
+  }
+
+  /* === LEGEND === */
+  .legend {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+  }
+
+  /* === BOTTOM ROW === */
+  .bottom-row {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 20px;
+  }
+
+  /* === TIMELINE CHART (simple horizontal bars) === */
+  .month-row {
+    display: flex;
+    gap: 0;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+
+  .month-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-align: center;
+    font-weight: 600;
+  }
+
+  /* === ALERTS PANEL === */
+  .alerts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .alert-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+
+  .alert-red { background: rgba(239,68,68,0.07); border: 1px solid rgba(239,68,68,0.15); }
+  .alert-orange { background: rgba(249,115,22,0.07); border: 1px solid rgba(249,115,22,0.15); }
+  .alert-yellow { background: rgba(245,158,11,0.07); border: 1px solid rgba(245,158,11,0.15); }
+  .alert-blue { background: rgba(59,130,246,0.07); border: 1px solid rgba(59,130,246,0.15); }
+
+  .alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .alert-text { flex: 1; line-height: 1.5; }
+  .alert-title { font-weight: 700; margin-bottom: 2px; }
+  .alert-desc { color: var(--text-muted); font-size: 11px; }
+
+  /* === FOOTER === */
+  .footer {
+    padding: 18px 32px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+  }
+
+  .footer-left { font-size: 12px; color: var(--text-muted); }
+
+  .progress-overall {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .overall-label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+
+  .overall-bar {
+    width: 160px;
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .overall-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), #fbbf24);
+    border-radius: 4px;
+    width: 62%;
+    position: relative;
+  }
+
+  .overall-val { font-size: 14px; font-weight: 800; color: var(--accent); }
+
+  /* Animation on load */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .summary-card, .panel {
+    animation: fadeIn 0.4s ease forwards;
+  }
+
+  .summary-card:nth-child(1) { animation-delay: 0.05s; }
+  .summary-card:nth-child(2) { animation-delay: 0.10s; }
+  .summary-card:nth-child(3) { animation-delay: 0.15s; }
+  .summary-card:nth-child(4) { animation-delay: 0.20s; }
+
+  /* Editable cells */
+  .editable {
+    cursor: pointer;
+    border-bottom: 1px dashed rgba(100,116,139,0.4);
+    transition: border-color 0.2s;
+  }
+  .editable:hover { border-color: var(--accent); color: var(--accent); }
+
+  input[type=number] {
+    background: var(--surface2);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-family: 'Heebo', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    width: 60px;
+    outline: none;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-brand">
+    <div class="header-icon">🏗️</div>
+    <div>
+      <h1>דשבורד פרויקט תשתיות</h1>
+      <div class="header-sub">תכנון עתידי מול ביצוע בפועל</div>
+    </div>
+  </div>
+  <div class="header-meta">
+    <div class="status-pill">
+      <div class="status-dot"></div>
+      פרויקט פעיל
+    </div>
+    <div class="date-badge">📅 מרץ 2026 | שבוע 11</div>
+  </div>
+</div>
+
+<!-- MAIN CONTAINER -->
+<div class="container">
+
+  <!-- SUMMARY CARDS -->
+  <div class="summary-row">
+
+    <div class="summary-card card-concrete">
+      <div class="card-icon-wrap">🧱</div>
+      <div class="card-label">יחס בטון–ברזל</div>
+      <div class="card-value">8.3</div>
+      <div class="card-delta delta-warn">⚠ תכנון: 8.0 | סטייה: +3.75%</div>
+    </div>
+
+    <div class="summary-card card-equipment">
+      <div class="card-icon-wrap">🚛</div>
+      <div class="card-label">כלי צמ"ה פעילים</div>
+      <div class="card-value">14</div>
+      <div class="card-delta delta-bad">▼ תכנון: 17 | חסר 3 כלים</div>
+    </div>
+
+    <div class="summary-card card-formwork">
+      <div class="card-icon-wrap">📐</div>
+      <div class="card-label">עלות תבניות (₪)</div>
+      <div class="card-value">248K</div>
+      <div class="card-delta delta-bad">▲ תכנון: 210K | חריגה: +18.1%</div>
+    </div>
+
+    <div class="summary-card card-traffic">
+      <div class="card-icon-wrap">🚦</div>
+      <div class="card-label">הסדרי תנועה פעילים</div>
+      <div class="card-value">6</div>
+      <div class="card-delta delta-ok">✓ תכנון: 6 | בשליטה</div>
+    </div>
+
+  </div>
+
+  <!-- ROW 1: Concrete + Equipment -->
+  <div class="panels-grid">
+
+    <!-- CONCRETE RATIO PANEL -->
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <span class="panel-icon">🧱</span>
+          יחס בטון–ברזל לפי אלמנט
+        </div>
+        <span class="panel-badge badge-blue">ק"ג ברזל לטון בטון</span>
+      </div>
+      <div class="panel-body">
+        <table class="ratio-table">
+          <thead>
+            <tr>
+              <th>אלמנט</th>
+              <th>תכנון</th>
+              <th>ביצוע</th>
+              <th>יחס</th>
+              <th>סטייה</th>
+            </tr>
+          </thead>
+          <tbody id="concreteTableBody">
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- EQUIPMENT PANEL -->
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <span class="panel-icon">🚛</span>
+          כלי צמ"ה – תכנון מול ביצוע
+        </div>
+        <span class="panel-badge badge-amber">יחידות בשטח</span>
+      </div>
+      <div class="panel-body">
+        <div class="equipment-grid" id="equipmentGrid"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ROW 2: Formwork -->
+  <div class="panels-grid">
+    <div class="panel panel-full">
+      <div class="panel-header">
+        <div class="panel-title">
+          <span class="panel-icon">📐</span>
+          שכירות תבניות – עלויות ומשכים
+        </div>
+        <span class="panel-badge badge-purple">₪ לחודש / ימי שכירות</span>
+      </div>
+      <div class="panel-body">
+        <table class="formwork-table">
+          <thead>
+            <tr>
+              <th>סוג תבנית</th>
+              <th>קבלן מספק</th>
+              <th>תכנון (ימים)</th>
+              <th>ביצוע (ימים)</th>
+              <th>עלות תכנון (₪)</th>
+              <th>עלות ביצוע (₪)</th>
+              <th>סטייה</th>
+              <th>סטטוס</th>
+            </tr>
+          </thead>
+          <tbody id="formworkTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW 3: Traffic -->
+  <div class="panels-grid">
+    <div class="panel panel-full">
+      <div class="panel-header">
+        <div class="panel-title">
+          <span class="panel-icon">🚦</span>
+          הסדרי תנועה – תכנון מול ביצוע
+        </div>
+        <span class="panel-badge badge-green">לוח זמנים וסוגי הגבלה</span>
+      </div>
+      <div class="panel-body">
+        <div class="legend">
+          <div class="legend-item"><div class="legend-dot" style="background:rgba(59,130,246,0.5)"></div>תכנון</div>
+          <div class="legend-item"><div class="legend-dot" style="background:rgba(16,185,129,0.5)"></div>ביצוע בזמן</div>
+          <div class="legend-item"><div class="legend-dot" style="background:rgba(239,68,68,0.5)"></div>ביצוע מאוחר</div>
+          <div class="legend-item"><div class="legend-dot" style="background:rgba(245,158,11,0.5)"></div>ביצוע מוקדם</div>
+        </div>
+        <div class="traffic-grid" id="trafficGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW 4: Bottom -->
+  <div class="bottom-row">
+
+    <!-- ALERTS PANEL -->
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <span class="panel-icon">🔔</span>
+          התראות ואירועים קריטיים
+        </div>
+        <span class="panel-badge badge-red">4 פתוחות</span>
+      </div>
+      <div class="panel-body">
+        <div class="alerts-list">
+          <div class="alert-item alert-red">
+            <div class="alert-icon">🚨</div>
+            <div class="alert-text">
+              <div class="alert-title">חריגה ביחס ברזל – עמודי גשר אגף ב'</div>
+              <div class="alert-desc">יחס בפועל 11.2 לעומת תכנון 9.0 — דרוש אישור מהנדס</div>
+            </div>
+          </div>
+          <div class="alert-item alert-orange">
+            <div class="alert-icon">⚠️</div>
+            <div class="alert-text">
+              <div class="alert-title">מחסור בכלי צמ"ה – עגורן נסיעה #2</div>
+              <div class="alert-desc">תקלה מכנית, צפי לחזרה: 15/03 — נדרש תיאום חלופי</div>
+            </div>
+          </div>
+          <div class="alert-item alert-yellow">
+            <div class="alert-icon">📋</div>
+            <div class="alert-text">
+              <div class="alert-title">תבנית קורה ראשית – חריגת ימי שכירות</div>
+              <div class="alert-desc">22 יום מעל התכנון — עלות נוספת: ₪38,000</div>
+            </div>
+          </div>
+          <div class="alert-item alert-blue">
+            <div class="alert-icon">ℹ️</div>
+            <div class="alert-text">
+              <div class="alert-title">הסדר תנועה צומת ב' – עדכון רשות</div>
+              <div class="alert-desc">אישור הארכה עד 30/03 התקבל מרשות הכבישים</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OVERALL PROGRESS PANEL -->
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <span class="panel-icon">📊</span>
+          התקדמות כוללת
+        </div>
+      </div>
+      <div class="panel-body">
+        <div style="display:flex;flex-direction:column;gap:18px;">
+
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+              <span style="font-size:12px;color:var(--text-muted);font-weight:600;">התקדמות כללית</span>
+              <span style="font-size:14px;font-weight:800;color:var(--accent);">62%</span>
+            </div>
+            <div style="height:10px;background:var(--border);border-radius:5px;overflow:hidden;">
+              <div style="width:62%;height:100%;background:linear-gradient(90deg,var(--accent),#fbbf24);border-radius:5px;"></div>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+              <span style="font-size:12px;color:var(--text-muted);font-weight:600;">תקציב מנוצל</span>
+              <span style="font-size:14px;font-weight:800;color:var(--danger);">71%</span>
+            </div>
+            <div style="height:10px;background:var(--border);border-radius:5px;overflow:hidden;">
+              <div style="width:71%;height:100%;background:linear-gradient(90deg,var(--danger),#f87171);border-radius:5px;"></div>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+              <span style="font-size:12px;color:var(--text-muted);font-weight:600;">לוח זמנים</span>
+              <span style="font-size:14px;font-weight:800;color:var(--warning);">58%</span>
+            </div>
+            <div style="height:10px;background:var(--border);border-radius:5px;overflow:hidden;">
+              <div style="width:58%;height:100%;background:linear-gradient(90deg,var(--warning),#fbbf24);border-radius:5px;"></div>
+            </div>
+          </div>
+
+          <div style="border-top:1px solid var(--border);padding-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div style="text-align:center;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;">
+              <div style="font-size:22px;font-weight:800;color:var(--accent);">9</div>
+              <div style="font-size:10px;color:var(--text-muted);font-weight:600;margin-top:2px;">חודשים לסיום</div>
+            </div>
+            <div style="text-align:center;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;">
+              <div style="font-size:22px;font-weight:800;color:var(--danger);">+₪186K</div>
+              <div style="font-size:10px;color:var(--text-muted);font-weight:600;margin-top:2px;">חריגת תקציב</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-left">עדכון אחרון: 10/03/2026 07:30 | מנהל פרויקט: אינג' כהן</div>
+  <div class="progress-overall">
+    <span class="overall-label">התקדמות כוללת:</span>
+    <div class="overall-bar"><div class="overall-fill"></div></div>
+    <span class="overall-val">62%</span>
+  </div>
+</div>
+
+<script>
+// =====================
+// DATA
+// =====================
+
+const concreteData = [
+  { element: 'עמודי גשר – אגף א', sub: 'בטון C35', plan: 9.0, actual: 9.4 },
+  { element: 'עמודי גשר – אגף ב', sub: 'בטון C35', plan: 9.0, actual: 11.2 },
+  { element: 'קורות עיקריות', sub: 'בטון C40', plan: 7.5, actual: 7.3 },
+  { element: 'לוחות סגירה', sub: 'בטון C30', plan: 6.0, actual: 6.1 },
+  { element: 'קירות תומכים', sub: 'בטון C25', plan: 8.5, actual: 8.2 },
+  { element: 'בסיסי יסוד', sub: 'בטון C30', plan: 10.0, actual: 9.8 },
+];
+
+const equipmentData = [
+  { name: 'עגורן נסיעה', icon: '🏗', plan: 2, actual: 1, status: 'partial' },
+  { name: 'מיכשכשים', icon: '🚜', plan: 3, actual: 3, status: 'active' },
+  { name: 'משאיות מיכסה', icon: '🚛', plan: 4, actual: 4, status: 'active' },
+  { name: 'מלגזות', icon: '🔧', plan: 2, actual: 2, status: 'active' },
+  { name: 'משאבות בטון', icon: '⚙️', plan: 3, actual: 2, status: 'partial' },
+  { name: 'גנרטורים', icon: '⚡', plan: 3, actual: 2, status: 'partial' },
+];
+
+const formworkData = [
+  { type: 'תבנית עמוד עגול', supplier: 'תבניות ישראל בע"מ', planDays: 60, actualDays: 60, planCost: 42000, actualCost: 42000 },
+  { type: 'תבנית קורה ראשית', supplier: 'מיכל פורמוורק', planDays: 45, actualDays: 67, planCost: 55000, actualCost: 82000 },
+  { type: 'תבנית לוח שטוח', supplier: 'תבניות ישראל בע"מ', planDays: 30, actualDays: 28, planCost: 38000, actualCost: 35500 },
+  { type: 'תבנית קיר תומך', supplier: 'פורמה פלוס', planDays: 40, actualDays: 44, planCost: 48000, actualCost: 52800 },
+  { type: 'שולחנות לוח', supplier: 'פורמה פלוס', planDays: 25, actualDays: 25, planCost: 27000, actualCost: 27000 },
+  { type: 'תבנית מנהרה', supplier: 'מיכל פורמוורק', planDays: 50, actualDays: 58, planCost: 62000, actualCost: 71760 },
+];
+
+const trafficData = [
+  { location: 'צומת א\' – כניסה צפון', road: 'כביש 4, ק"מ 22', type: 'full', planStart: 5, planEnd: 30, actualStart: 5, actualEnd: 32, planDays: 25, actualDays: 27, status: 'late' },
+  { location: 'גשר ב\' – נתיב ימין', road: 'כביש 40, ק"מ 7', type: 'partial', planStart: 15, planEnd: 50, actualStart: 13, actualEnd: 45, planDays: 35, actualDays: 32, status: 'early' },
+  { location: 'כיכר C – הסטת נתיב', road: 'רחוב הרצל + כביש 2', type: 'partial', planStart: 20, planEnd: 55, actualStart: 20, actualEnd: 55, planDays: 35, actualDays: 35, status: 'ok' },
+  { location: 'מחלף ד\' – עצירת לילה', road: 'כביש 1, ק"מ 15', type: 'night', planStart: 30, planEnd: 70, actualStart: 30, actualEnd: 68, planDays: 40, actualDays: 38, status: 'early' },
+  { location: 'גשר ה\' – סגירה מלאה', road: 'כביש 6, ק"מ 31', type: 'full', planStart: 40, planEnd: 80, actualStart: 45, actualEnd: 85, planDays: 40, actualDays: 40, status: 'late' },
+  { location: 'צומת ו\' – תיאום עירוני', road: 'שד\' בגין + כביש 3', type: 'partial', planStart: 50, planEnd: 90, actualStart: 50, actualEnd: 90, planDays: 40, actualDays: 40, status: 'ok' },
+];
+
+// =====================
+// RENDER: Concrete Table
+// =====================
+function renderConcrete() {
+  const tbody = document.getElementById('concreteTableBody');
+  tbody.innerHTML = concreteData.map((row, i) => {
+    const diff = row.actual - row.plan;
+    const pct = (diff / row.plan * 100).toFixed(1);
+    const over = diff > 0.2;
+    const under = diff < -0.2;
+    const fillClass = over ? 'fill-bad' : under ? 'fill-ok' : 'fill-ok';
+    const progress = Math.min((row.actual / 15) * 100, 100);
+    const diffClass = over ? 'diff-neg' : under ? 'diff-pos' : 'diff-neutral';
+    const diffStr = diff > 0 ? `+${pct}%` : `${pct}%`;
+    return `
+      <tr>
+        <td>
+          <div class="element-name">${row.element}</div>
+          <div class="element-sub">${row.sub}</div>
+        </td>
+        <td style="color:var(--text-dim);font-weight:600;">${row.plan.toFixed(1)}</td>
+        <td style="font-weight:700;">${row.actual.toFixed(1)}</td>
+        <td>
+          <div class="ratio-bar-wrap">
+            <div class="ratio-bar-track">
+              <div class="ratio-bar-fill ${fillClass}" style="width:${progress}%"></div>
+            </div>
+            <span class="ratio-val">${row.actual.toFixed(1)}</span>
+          </div>
+        </td>
+        <td><span class="diff-tag ${diffClass}">${diffStr}</span></td>
+      </tr>
+    `;
+  }).join('');
+}
+
+// =====================
+// RENDER: Equipment Grid
+// =====================
+function renderEquipment() {
+  const grid = document.getElementById('equipmentGrid');
+  grid.innerHTML = equipmentData.map(eq => {
+    const diff = eq.actual - eq.plan;
+    const pct = Math.round((eq.actual / eq.plan) * 100);
+    const statusLabel = eq.status === 'active' ? 'פעיל' : eq.status === 'partial' ? 'חלקי' : 'לא פעיל';
+    const statusClass = `status-${eq.status}`;
+    const fillColor = eq.status === 'active' ? 'var(--accent3)' : eq.status === 'partial' ? 'var(--warning)' : 'var(--text-muted)';
+    const diffStr = diff === 0 ? '✓ בהתאם' : diff > 0 ? `+${diff} מתוכנן` : `${diff} חסר`;
+    const diffColor = diff === 0 ? 'var(--accent3)' : diff > 0 ? 'var(--accent2)' : 'var(--danger)';
+    return `
+      <div class="equip-card">
+        <div class="equip-top">
+          <div class="equip-name">${eq.icon} ${eq.name}</div>
+          <div class="equip-status ${statusClass}">${statusLabel}</div>
+        </div>
+        <div class="equip-counts">
+          <div class="equip-count-item">
+            <span class="ec-label">תכנון</span>
+            <span class="ec-plan">${eq.plan}</span>
+          </div>
+          <div class="equip-count-item">
+            <span class="ec-label">ביצוע</span>
+            <span class="ec-actual">${eq.actual}</span>
+          </div>
+          <div class="equip-count-item">
+            <span class="ec-label">פער</span>
+            <span class="ec-diff" style="color:${diffColor};font-size:13px;font-weight:700;">${diffStr}</span>
+          </div>
+        </div>
+        <div class="equip-progress">
+          <div class="equip-progress-fill" style="width:${pct}%;background:${fillColor};"></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// =====================
+// RENDER: Formwork Table
+// =====================
+function renderFormwork() {
+  const tbody = document.getElementById('formworkTableBody');
+  tbody.innerHTML = formworkData.map(row => {
+    const dayDiff = row.actualDays - row.planDays;
+    const costDiff = row.actualCost - row.planCost;
+    const pct = ((costDiff / row.planCost) * 100).toFixed(1);
+    const over = costDiff > 0;
+    const under = costDiff < 0;
+    const costClass = over ? 'cost-over' : under ? 'cost-under' : 'cost-ok';
+    const diffTag = over
+      ? `<span class="diff-tag diff-neg">+${pct}%</span>`
+      : under
+      ? `<span class="diff-tag diff-pos">${pct}%</span>`
+      : `<span class="diff-tag diff-neutral">0%</span>`;
+    const status = over
+      ? `<span class="panel-badge badge-red">חריגה</span>`
+      : under
+      ? `<span class="panel-badge badge-green">חיסכון</span>`
+      : `<span class="panel-badge badge-blue">בתכנון</span>`;
+    return `
+      <tr>
+        <td><span class="fw-type">${row.type}</span></td>
+        <td style="color:var(--text-muted);font-size:12px;">${row.supplier}</td>
+        <td class="cost-plan">${row.planDays}</td>
+        <td style="font-weight:700;${over?'color:var(--warning)':''}">${row.actualDays} ${dayDiff !== 0 ? `<span style="font-size:10px;color:${over?'var(--warning)':'var(--accent3)'}">(${dayDiff>0?'+':''}${dayDiff})</span>` : ''}</td>
+        <td class="cost-plan">₪${row.planCost.toLocaleString()}</td>
+        <td class="${costClass}" style="font-weight:700;">₪${row.actualCost.toLocaleString()}</td>
+        <td>${diffTag}</td>
+        <td>${status}</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+// =====================
+// RENDER: Traffic Grid
+// =====================
+function renderTraffic() {
+  const grid = document.getElementById('trafficGrid');
+  const total = 100;
+  grid.innerHTML = trafficData.map(row => {
+    const planLeft = `${row.planStart}%`;
+    const planWidth = `${row.planEnd - row.planStart}%`;
+    const actualLeft = `${row.actualStart}%`;
+    const actualWidth = `${row.actualEnd - row.actualStart}%`;
+    const tlClass = row.status === 'ok' ? 'tl-ok' : row.status === 'late' ? 'tl-late' : 'tl-early';
+    const typeLabel = row.type === 'full' ? 'סגירה מלאה' : row.type === 'partial' ? 'חלקי' : 'לילה בלבד';
+    const typeClass = row.type === 'full' ? 'type-full' : row.type === 'partial' ? 'type-partial' : 'type-night';
+    const dayDiff = row.actualDays - row.planDays;
+    const daysClass = dayDiff > 0 ? 'days-bad' : 'days-ok';
+    const daysIcon = dayDiff > 0 ? '▲' : dayDiff < 0 ? '▼' : '✓';
+    const statusBadge = row.status === 'ok'
+      ? `<span class="panel-badge badge-green">בזמן</span>`
+      : row.status === 'late'
+      ? `<span class="panel-badge badge-red">מאוחר</span>`
+      : `<span class="panel-badge badge-amber">מוקדם</span>`;
+    return `
+      <div class="traffic-item">
+        <div>
+          <div class="traffic-location">${row.location}</div>
+          <div class="traffic-road">${row.road}</div>
+        </div>
+        <div class="timeline-wrap">
+          <div class="timeline-track"></div>
+          <div class="timeline-plan" style="right:${planLeft};width:${planWidth};"></div>
+          <div class="timeline-actual ${tlClass}" style="right:${actualLeft};width:${actualWidth};"></div>
+        </div>
+        <div>
+          <span class="traffic-type-badge ${typeClass}">${typeLabel}</span>
+        </div>
+        <div class="traffic-days">
+          <div class="days-plan">תכנון: ${row.planDays} ימים</div>
+          <div class="days-actual ${daysClass}">${daysIcon} ${row.actualDays} ימים</div>
+        </div>
+        <div class="traffic-status">${statusBadge}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+// =====================
+// INIT
+// =====================
+renderConcrete();
+renderEquipment();
+renderFormwork();
+renderTraffic();
+</script>
+</body>
+</html>
